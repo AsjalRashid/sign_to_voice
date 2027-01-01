@@ -43,7 +43,6 @@ class LLMFactory:
         
         loader = model_loader(*args, **kwargs)
 
-
 class BaseLLMClient(ABC):
 
     @abstractmethod
@@ -62,7 +61,7 @@ class BaseLLMClient(ABC):
             Generated text response.
         """
     
-@LLMFactory.register("local")
+@LLMFactory.register("llama_cpp")
 class LlamaCppClient(BaseLLMClient):
     """Client for local GGUF models using llama.cpp."""
 

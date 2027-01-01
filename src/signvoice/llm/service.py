@@ -8,22 +8,29 @@ class LLMService:
         self.client = client
         self.prompt_version = prompt_version
 
-    def translate_gloss(self, glosses: list[str]) -> str:
-        """Translate a sequence of glosses into English.
 
-        Args:z
-            glosses: Recognized sign-language gloss sequence.
+    def translate_gloss(
+        self,
+        glosses: list[str],
+        corrections: str = "",
+    ) -> str:
+        """Translate recognized glosses and optional corrections into English.
+
+        Args:
+            glosses: Recognized dynamic sign glosses.
+            corrections: Text spelled using the static MLP.
 
         Returns:
-            Grammatically correct English translation.
+            Natural English translation.
         """
-        if not glosses:
-            raise ValueError("Gloss sequence cannot be empty.")
+        if not glosses and not corrections:
+            raise ValueError("No glosses or corrections provided.")
 
         prompt = get_prompt(self.prompt_version)
 
         user_prompt = prompt.USER_PROMPT.format(
-            glosses=" ".join(glosses)
+            glosses=" ".join(glosses) if glosses else "(none)",
+            corrections=corrections if corrections else "(none)",
         )
 
         return self.client.generate(
