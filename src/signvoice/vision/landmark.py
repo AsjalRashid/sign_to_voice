@@ -46,7 +46,7 @@ MODEL_URLS = {
 }
  
  
-def ensure_model(filename: str, model_dir: str | Path = "models/mediapipe") -> Path:
+def ensure_model(filename: str, model_dir: str | Path = "weights/mediapipe") -> Path:
     """Returns the path to a model file, downloading it first if it is missing.
 
     Args:
@@ -164,7 +164,7 @@ class LandmarkExtractor:
     """
         
     def __init__(self,
-                 model_dir: str|Path = "models\mediapipe",
+                 model_dir: str|Path = "weights\mediapipe",
                  hand_model: str = 'hand_landmarker.task',
                  pose_model: str = 'pose_landmarker_lite.task',
                  min_detect_conf: float = 0.5,
